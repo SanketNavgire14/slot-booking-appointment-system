@@ -1,0 +1,59 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum role {
+  USER
+  PROVIDER
+  ADMIN
+}
+
+enum bookingStatus {
+  CONFIRMED //provider done
+  CANCELLED //user done
+  COMPLETED //provider done 
+  PENDING //booking Done
+  NO_SHOW //provider done
+}
+
+model user {
+  id       String     @id @default(uuid())
+  name     String
+  email    String     @unique @map("Email")
+  password String
+  role     role       @default(USER)
+  booking  bookings[]
+  provider provider?
+}
+
+model provider {
+  id                  String     @id @default(uuid())
+  userId              String     @unique
+  name                String
+  specialist          String     @map("speciolist")
+  slotDurationMinutes Int        @default(30)
+  price               Int        @default(500)
+  available           Boolean    @default(true) @map("availabel")
+  user                user       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  booking             bookings[]
+}
+
+model bookings {
+  id         String        @id @default(uuid())
+  userId     String
+  providerId String
+  startTime  DateTime
+  endTime    DateTime
+  status     bookingStatus
+
+  user     user     @relation(fields: [userId], references: [id])
+  provider provider @relation(fields: [providerId], references: [id])
+
+  @@index([providerId, startTime, endTime, status])
+  @@index([userId, status])
+}

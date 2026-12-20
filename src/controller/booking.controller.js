@@ -1,0 +1,56 @@
+import * as bookingService from '../service/booking.service.js';
+
+export const bookingAppointment = async (req, res, next) => {
+    try {
+
+        const booking = await bookingService.bookAppointment(
+            req.user.id,
+            req.params.id,
+            req.validated.startTime
+        )
+        res.status(200).json({
+            status: "success",
+            message: "appointment successfully booked",
+            data: booking
+        })
+    } catch (error) {
+        next(error)
+    }
+}
+
+export const appointmentStatus = async (req, res, next) => {
+    try {
+
+        const userStatus = await bookingService.appointmentStatus(
+            req.user.id,
+            req.params.id,
+            req.validated.status
+        )
+        res.status(200).json({
+            status: "success",
+            message: "successfully status updated",
+            data: userStatus
+        })
+
+    } catch (error) {
+        next(error)
+    }
+}
+
+export const cancelAppointment = async (req, res, next) => {
+    try {
+
+        const data = await bookingService.cancelBooking(
+            req.user.id,
+            req.params.id
+        )
+        res.status(200).json({
+            status: "success",
+            message: "successfully appointment canceled",
+            data: data
+        })
+
+    } catch (error) {
+        next(error)
+    }
+}
