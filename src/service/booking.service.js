@@ -75,7 +75,6 @@ export const appointmentStatus = async (providerUserId, bookingId, status) => {
             provider: { is: { userId: providerUserId } }
         }
     });
-
     if (!booking) {
         throw new appError('Appointment not found', 404);
     }
@@ -103,11 +102,9 @@ export const appointmentStatus = async (providerUserId, bookingId, status) => {
             status
         }
     });
-
     if (result.count !== 1) {
         throw new appError('Appointment was modified, reload and retry', 422);
     }
-
     return prisma.bookings.findUnique({
         where: {
             id: bookingId
@@ -124,11 +121,9 @@ export const cancelBooking = async (userId, bookingId) => {
             userId
         }
     });
-
     if (!booking) {
         throw new appError('Appointment not found', 404);
     }
-
     if (!['PENDING', 'CONFIRMED'].includes(booking.status)) {
         throw new appError('This appointment cannot be cancelled', 400);
     }
@@ -143,13 +138,40 @@ export const cancelBooking = async (userId, bookingId) => {
             status: 'CANCELLED'
         }
     });
-
     if (result.count !== 1) {
         throw new appError('Appointment was modified; reload and retry', 422);
     }
-
     return prisma.bookings.findUnique({
         where: { id: bookingId },
         select: bookingView
     });
 };
+
+
+export const userBookings = async (data) => {
+    return await prisma.bookings.findMany({
+        where: { id: data.userId },
+        select: {
+            id: true,
+            userId: true,
+            providerId: true,
+            startTime: true,
+            endTime: true,
+            status: true,
+            avalibale: true
+        }
+    })
+
+}
+
+export const bookSlot = async () => {
+    return prisma.bookings.findMany({
+        select: {
+            id: true,
+            userId: true,
+            startTime: true,
+            endTime: true,
+            status: true
+        }
+    })
+}

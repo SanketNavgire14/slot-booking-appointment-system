@@ -34,4 +34,17 @@ router.patch(
     bookingController.cancelAppointment
 )
 
+router.get(
+    "/:id/booking",
+    restrict("USER"),
+    bookingController.allUserBooking
+)
+
+router.get(
+    "/provider/slot",
+    restrict("PROVIDER"),
+    bookingController.allBookSlot
+)
+
+
 export default router
