@@ -27,9 +27,10 @@ export const creatSlotes = async (userId, slot) => {
 
 export const providerList = async (data) => {
     try {
-        const totalSlot = await prisma.bookings.findMany({
+        const list = await prisma.bookings.findMany({
             where: {
-                status: { in: ['PENDING', 'CONFIRMED'] }
+                providerId,
+                status: { not: "CANCELLED" }
             },
             select: {
                 userId: true,
@@ -39,7 +40,26 @@ export const providerList = async (data) => {
                 status: true
             }
         })
+
+        await prisma.bookings.findUnique({
+            where: { providerId: data.providerId },
+            select: { avalibale: true }
+        })
+
+        const convertTo = Number(prisma.bookings.totalslot ?? 0);
+        const totaluser = list.length;
+        const avalibaleSlot = Math.max(0, convertTo - totaluser)
+
+        if (avalibaleSlot === 0) {
+            return {
+                slot: 0,
+                available: false,
+                message: "slot not avalibale"
+            }
+        }
+
     } catch (error) {
         throw error
     }
 }
+

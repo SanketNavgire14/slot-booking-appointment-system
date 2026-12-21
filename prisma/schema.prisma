@@ -39,7 +39,6 @@ model provider {
   slotDurationMinutes Int        @default(30)
   price               Int        @default(500)
   totalslot           Int        @default(10)
-  available           Boolean    @default(true) @map("availabel")
   user                user       @relation(fields: [userId], references: [id], onDelete: Cascade)
   booking             bookings[]
 }
@@ -51,6 +50,7 @@ model bookings {
   startTime  DateTime
   endTime    DateTime
   status     bookingStatus
+  avalibale  Boolean
 
   user     user     @relation(fields: [userId], references: [id])
   provider provider @relation(fields: [providerId], references: [id])
