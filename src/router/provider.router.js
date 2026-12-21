@@ -9,10 +9,14 @@ const router = Router();
 router.use(protect);
 
 router.post(
-    "/provider",
+    "/slot/create",
     restrict("PROVIDER"),
     validate(createServiceSchema),
     providerController.creatingSlot
+)
+router.get(
+    "/slot/list",
+    providerController.slotList
 )
 
 export default router

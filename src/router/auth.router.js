@@ -5,13 +5,12 @@ import {
     loginSchema
 } from "../validator/auth.validator.js";
 
-import Router from "express";
 import {
     limitLoginAttempts,
     limitRegistrationAttempts
 } from "../middleware/authRateLimit.middleware.js";
 
-
+import Router from "express";
 const router = Router()
 
 router.post(

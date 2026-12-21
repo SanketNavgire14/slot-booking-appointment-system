@@ -10,6 +10,7 @@ export const creatSlotes = async (userId, slot) => {
                 specialist: slot.specialist,
                 slotDurationMinutes: slot.slotDurationMinutes,
                 price: slot.price,
+                totalslot: slot.totalslot,
                 available: true
             }
         });
@@ -24,3 +25,21 @@ export const creatSlotes = async (userId, slot) => {
     }
 }
 
+export const providerList = async (data) => {
+    try {
+        const totalSlot = await prisma.bookings.findMany({
+            where: {
+                status: { in: ['PENDING', 'CONFIRMED'] }
+            },
+            select: {
+                userId: true,
+                providerId: true,
+                startTime: true,
+                endTime: true,
+                status: true
+            }
+        })
+    } catch (error) {
+        throw error
+    }
+}

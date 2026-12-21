@@ -38,6 +38,7 @@ model provider {
   specialist          String     @map("speciolist")
   slotDurationMinutes Int        @default(30)
   price               Int        @default(500)
+  totalslot           Int        @default(10)
   available           Boolean    @default(true) @map("availabel")
   user                user       @relation(fields: [userId], references: [id], onDelete: Cascade)
   booking             bookings[]

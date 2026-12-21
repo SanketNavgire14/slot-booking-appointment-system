@@ -17,3 +17,16 @@ export const creatingSlot = async (req, res, next) => {
         next(error)
     }
 }
+
+export const slotList = async (req, res, next) => {
+    try {
+        const list = await providerService.providerList()
+        res.status(200).json({
+            status: "success",
+            message: "All slotes successfully fatched",
+            data: list
+        })
+    } catch (error) {
+        next(error)
+    }
+}
