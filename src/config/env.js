@@ -1,7 +1,7 @@
 import dotenv from 'dotenv';
 dotenv.config();
 
-const jwtSecret = process.env.JWT_SECURE_KYE;
+const jwtSecret = process.env.JWT_SECURE;
 const requiredEnv = ["DATABASE_URL"];
 
 if (!process.env[requiredEnv]) {
@@ -9,7 +9,7 @@ if (!process.env[requiredEnv]) {
 }
 
 if (!jwtSecret || jwtSecret.length < 32) {
-    throw new Error("JWT_SECRET_KYE must be set and at least 32 characters long")
+    throw new Error("JWT_SECRET must be set and at least 32 characters long")
 }
 
 const env = {

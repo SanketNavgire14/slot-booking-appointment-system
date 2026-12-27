@@ -1,4 +1,3 @@
-import { date } from 'zod';
 import * as bookingService from '../service/booking.service.js';
 
 export const bookingAppointment = async (req, res, next) => {
@@ -58,7 +57,7 @@ export const cancelAppointment = async (req, res, next) => {
 
 export const allUserBooking = async (req, res, next) => {
     try {
-        const myBooking = await bookingService.userBookings()
+        const myBooking = await bookingService.userAllBookingList(req.userId)
         res.status(200).json({
             status: "success",
             message: "All bookings fatched",
@@ -71,7 +70,7 @@ export const allUserBooking = async (req, res, next) => {
 
 export const allBookSlot = async (req, res, next) => {
     try {
-        const slot = await bookingService.bookSlot()
+        const slot = await bookingService.getBookedSlotes(req.body)
         res.status(200).json({
             status: "success",
             message: "All user fatched",

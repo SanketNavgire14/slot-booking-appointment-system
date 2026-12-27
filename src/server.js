@@ -1,6 +1,6 @@
 import app from "./app.js";
 import env from "./config/env.js";
-import prisma from "./config/dataBase.js";
+import prisma from "./config/database.js";
 
 const PORT = env.PORT || 8080
 

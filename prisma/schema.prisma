@@ -50,7 +50,7 @@ model bookings {
   startTime  DateTime
   endTime    DateTime
   status     bookingStatus
-  avalibale  Boolean
+  
 
   user     user     @relation(fields: [userId], references: [id])
   provider provider @relation(fields: [providerId], references: [id])

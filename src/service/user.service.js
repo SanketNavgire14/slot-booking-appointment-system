@@ -1,4 +1,4 @@
-import prisma from '../config/dataBase.js';
+import prisma from '../config/database.js';
 import { appError } from '../utils/appError.js';
 import bcrypt from 'bcryptjs';
 
@@ -13,11 +13,11 @@ export const updateUser = async (userId, data) => {
     const updateData = { ...data };
 
     if (updateData.password) {
-        const isTrue = await bcrypt.compare(prisma.user.password, data.password);
-        if (!isTrue) {
-            throw new appError("Invalid user or password")
+        const curent = await prisma.user.findUnique({ where: { id: userId } })
+        if (!(await bcrypt.compare(oldpassword, newpassword))) {
+            throw new appError("Old password is incorrect", 401)
         }
-        updateData.password = await bcrypt.hash(updateData.password, 12);
+        updateData.password = await bcrypt.hash(data.password.newpassword, 9)
     }
     try {
         return await prisma.user.update({
@@ -60,7 +60,7 @@ export const updateUserRole = async (id, data) => {
         if (!isTrue) {
             throw new appError("Invalid user or password")
         }
-        const updateRole = await prisma.user.update({
+        const updateUserRole = await prisma.user.update({
             where: { id },
             data: { role },
             select: userView

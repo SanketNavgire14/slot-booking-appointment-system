@@ -5,6 +5,6 @@ export const createServiceSchema = z.object({
     specialist: z.string().trim().min(2).max(80),
     slotDurationMinutes: z.number().int().min(10).max(240).default(30),
     price: z.number().int().min(0).max(10000).default(500),
-    total: z.number().transform((value) => value.number())
+    totalslot: z.number().transform((value) => value.number())
 }).strict();
 

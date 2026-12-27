@@ -23,7 +23,7 @@ CREATE TABLE "provider" (
     "speciolist" TEXT NOT NULL,
     "slotDurationMinutes" INTEGER NOT NULL DEFAULT 30,
     "price" INTEGER NOT NULL DEFAULT 500,
-    "availabel" BOOLEAN NOT NULL DEFAULT true,
+    "totalslot" INTEGER NOT NULL DEFAULT 10,
 
     CONSTRAINT "provider_pkey" PRIMARY KEY ("id")
 );
@@ -36,6 +36,7 @@ CREATE TABLE "bookings" (
     "startTime" TIMESTAMP(3) NOT NULL,
     "endTime" TIMESTAMP(3) NOT NULL,
     "status" "bookingStatus" NOT NULL,
+    "avalibale" BOOLEAN NOT NULL,
 
     CONSTRAINT "bookings_pkey" PRIMARY KEY ("id")
 );

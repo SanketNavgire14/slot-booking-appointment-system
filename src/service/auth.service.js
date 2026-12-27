@@ -56,7 +56,7 @@ export const loginUser = async (data) => {
     })
     const passwordVerify = await bcrypt.compare(data.password, user.password);
     if (!user || !passwordVerify) {
-        throw new appError("Invalid email or password", 400)
+        throw new appError("Invalid email or password", 401)
     }
 
     const token = generateToken(user)

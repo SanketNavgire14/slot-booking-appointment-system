@@ -1,4 +1,4 @@
-import prisma from '../config/dataBase.js';
+import prisma from '../config/database.js';
 import { appError } from '../utils/appError.js';
 
 const bookingView = {
@@ -25,7 +25,7 @@ export const bookAppointment = async (userId, providerId, startTime) => {
                 id: providerId
             }
         });
-        if (!provider || !provider.available) {
+        if (!provider) {
             throw new appError('Provider is unavailable', 404);
         }
 
@@ -75,23 +75,13 @@ export const appointmentStatus = async (providerUserId, bookingId, status) => {
             provider: { is: { userId: providerUserId } }
         }
     });
-    if (!booking) {
-        throw new appError('Appointment not found', 404);
-    }
+    if (!booking) { throw new appError('Appointment not found', 404); }
 
     let allowed = false
-    if (booking.status === 'PENDING' && status === 'CONFIRMED') {
-        allowed = true
-    }
-    if (booking.status === 'PENDING' && status === 'CANCELLED') {
-        allowed = true
-    }
-    if (booking.status === 'CONFIRMED' && (status === 'COMPLETED' || status === 'NO_SHOW')) {
-        allowed = true
-    }
-    if (!allowed) {
-        throw new appError('Invalid appointment status transition', 400);
-    }
+    if (booking.status === 'PENDING' && status === 'CONFIRMED') { allowed = true }
+    if (booking.status === 'PENDING' && status === 'CANCELLED') { allowed = true }
+    if (booking.status === 'CONFIRMED' && (status === 'COMPLETED' || status === 'NO_SHOW')) { allowed = true }
+    if (!allowed) { throw new appError('Invalid appointment status transition', 400); }
 
     const result = await prisma.bookings.updateMany({
         where: {
@@ -106,9 +96,7 @@ export const appointmentStatus = async (providerUserId, bookingId, status) => {
         throw new appError('Appointment was modified, reload and retry', 422);
     }
     return prisma.bookings.findUnique({
-        where: {
-            id: bookingId
-        },
+        where: { id: bookingId },
         select: bookingView
     });
 };
@@ -148,9 +136,9 @@ export const cancelBooking = async (userId, bookingId) => {
 };
 
 
-export const userBookings = async (data) => {
+export const userAllBookingList = async (data) => {
     return await prisma.bookings.findMany({
-        where: { id: data.userId },
+        where: { userId: data.userId },
         select: {
             id: true,
             userId: true,
@@ -158,14 +146,16 @@ export const userBookings = async (data) => {
             startTime: true,
             endTime: true,
             status: true,
-            avalibale: true
         }
     })
 
 }
 
-export const bookSlot = async () => {
+export const getBookedSlotes = async () => {
     return prisma.bookings.findMany({
+        where: {
+            status: { in: ['PENDING'] }
+        },
         select: {
             id: true,
             userId: true,

@@ -1,4 +1,4 @@
-import prisma from '../config/dataBase.js';
+import prisma from '../config/database.js';
 import { appError } from '../utils/appError.js';
 
 export const creatSlotes = async (userId, slot) => {
@@ -11,7 +11,6 @@ export const creatSlotes = async (userId, slot) => {
                 slotDurationMinutes: slot.slotDurationMinutes,
                 price: slot.price,
                 totalslot: slot.totalslot,
-                available: true
             }
         });
     } catch (error) {
@@ -25,7 +24,7 @@ export const creatSlotes = async (userId, slot) => {
     }
 }
 
-export const providerList = async (data) => {
+export const providerList = async () => {
     try {
         const list = await prisma.bookings.findMany({
             where: {
@@ -40,23 +39,6 @@ export const providerList = async (data) => {
                 status: true
             }
         })
-
-        await prisma.bookings.findUnique({
-            where: { providerId: data.providerId },
-            select: { avalibale: true }
-        })
-
-        const convertTo = Number(prisma.bookings.totalslot ?? 0);
-        const totaluser = list.length;
-        const avalibaleSlot = Math.max(0, convertTo - totaluser)
-
-        if (avalibaleSlot === 0) {
-            return {
-                slot: 0,
-                available: false,
-                message: "slot not avalibale"
-            }
-        }
 
     } catch (error) {
         throw error
