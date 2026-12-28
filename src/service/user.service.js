@@ -1,3 +1,4 @@
+import { email } from 'zod';
 import prisma from '../config/database.js';
 import { appError } from '../utils/appError.js';
 import bcrypt from 'bcryptjs';
