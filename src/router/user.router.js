@@ -34,4 +34,9 @@ router.patch(
     userController.updateUserRole
 )
 
+router.get(
+    "/user/getme",
+    userController.getAllSlotHistory
+)
+
 export default router

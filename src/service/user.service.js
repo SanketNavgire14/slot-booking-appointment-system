@@ -71,3 +71,19 @@ export const updateUserRole = async (id, data) => {
     }
 };
 
+export const getUserAllSlot = async (userId) => {
+    try {
+        return await prisma.bookings.findMany({
+            where: { id: userId.userId },
+            select: {
+                id: true,
+                providerId: true,
+                startTime: true,
+                endTime: true,
+                status: true
+            }
+        })
+    } catch (error) {
+        throw error
+    }
+}

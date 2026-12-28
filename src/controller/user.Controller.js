@@ -62,3 +62,16 @@ export const updateUserRole = async (req, res, next) => {
         next(error);
     }
 };
+
+export const getAllSlotHistory = async (req, res, next) => {
+    try {
+        const service = userService.getUserAllSlot(req.params)
+        res.status(200).json({
+            status: "success",
+            message: "User Slot history successfully fatched",
+            data: service
+        })
+    } catch (error) {
+        next(error)
+    }
+}
