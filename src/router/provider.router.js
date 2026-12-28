@@ -16,7 +16,7 @@ router.post(
 )
 router.get(
     "/slot/list",
-    providerController.slotList
+    providerController.providerList
 )
 
 export default router

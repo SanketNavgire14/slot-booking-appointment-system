@@ -1,9 +1,11 @@
 import rateLimit from 'express-rate-limit';
 
-const WINDOW_MS = 15 * 60 * 1000; // 15 minutes
+const WINDOW_MS = 15 * 60 * 1000;
 
 function createAuthLimiter(maxAttempts) {
+
     return rateLimit({
+
         windowMs: WINDOW_MS,
         max: maxAttempts,
         standardHeaders: true,
@@ -12,7 +14,9 @@ function createAuthLimiter(maxAttempts) {
             status: 'fail',
             message: 'Too many attempts, please try again later',
         },
+
     });
+
 }
 
 export const limitLoginAttempts = createAuthLimiter(10);

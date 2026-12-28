@@ -30,10 +30,10 @@ app.get("/", (req, res) => {
 
 
 
-app.use("/user", userRouter)
-app.use("/auth", authRouter)
-app.use("/provider", providerRouter)
-app.use("/booking", bookingRouter)
+app.use("/v1/user", userRouter)
+app.use("/v1/auth", authRouter)
+app.use("/v1/provider", providerRouter)
+app.use("/v1/booking", bookingRouter)
 
 app.use((req, res, next) => {
     next(new appError("Router not found", 404))

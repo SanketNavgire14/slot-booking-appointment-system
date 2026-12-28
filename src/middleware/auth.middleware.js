@@ -6,7 +6,7 @@ export const protect = async (req, res, next) => {
     try {
         const authHeader = req.get("authorization");
         if (!authHeader?.startsWith("Bearer ")) {
-            throw new appError("Authentication required", 403)
+            throw new appError("Authentication required", 401)
         }
         const token = authHeader.split(" ")[1];
         let decoded;
@@ -17,14 +17,10 @@ export const protect = async (req, res, next) => {
                 issuer: 'appointment-system',
                 audience: 'appointment-system-api'
             });
-        } catch (error) {
-            throw new appError("Invalid or expired token", 401)
-        }
+        } catch (error) { throw new appError("Invalid or expired token", 401) }
 
         const user = await prisma.user.findUnique({
-            where: {
-                id: decoded.id
-            },
+            where: { id: decoded.id },
             select: {
                 id: true,
                 email: true,
@@ -32,9 +28,7 @@ export const protect = async (req, res, next) => {
                 role: true
             }
         })
-        if (!user) {
-            throw new appError("Invalid or expired token", 401)
-        }
+        if (!user) { throw new appError("Invalid or expired token", 401) }
         req.user = user
         next()
 

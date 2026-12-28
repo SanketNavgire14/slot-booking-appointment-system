@@ -14,22 +14,16 @@ export const creatSlotes = async (userId, slot) => {
             }
         });
     } catch (error) {
-        if (error.code === "P2002") {
-            throw new appError("Provider profile already exists", 409);
-        }
-        if (error.code === "P2003") {
-            throw new appError("User not found", 404);
-        }
         throw error;
     }
 }
 
-export const providerList = async () => {
+export const providerSlotList = async (providerId) => {
     try {
-        const list = await prisma.bookings.findMany({
+        return await prisma.bookings.findMany({
             where: {
                 providerId,
-                status: { not: "CANCELLED" }
+                status: { not: ["CANCELLED", "NO_SHOW"] }
             },
             select: {
                 userId: true,
@@ -41,7 +35,7 @@ export const providerList = async () => {
         })
 
     } catch (error) {
-        throw error
+        throw error;
     }
-}
+};
 

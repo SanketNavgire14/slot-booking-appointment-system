@@ -9,7 +9,7 @@ export const creatingSlot = async (req, res, next) => {
         );
         res.status(201).json({
             status: "success",
-            message: "slot created successfully",
+            message: "Slot created successfully",
             data: slot
         })
 
@@ -18,12 +18,15 @@ export const creatingSlot = async (req, res, next) => {
     }
 }
 
-export const slotList = async (req, res, next) => {
+export const providerList = async (req, res, next) => {
     try {
-        const list = await providerService.providerList(req.body)
+        const list = await providerService.providerSlotList(
+            req.user.id,
+            req.query
+        );
         res.status(200).json({
             status: "success",
-            message: "All slotes successfully fatched",
+            message: "All slots successfully fatched",
             data: list
         })
     } catch (error) {

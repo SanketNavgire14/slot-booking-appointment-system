@@ -14,11 +14,11 @@ enum role {
 }
 
 enum bookingStatus {
-  CONFIRMED //provider done
-  CANCELLED //user done
-  COMPLETED //provider done 
-  PENDING //booking Done
-  NO_SHOW //provider done
+  CONFIRMED 
+  CANCELLED 
+  COMPLETED 
+  PENDING 
+  NO_SHOW 
 }
 
 model user {

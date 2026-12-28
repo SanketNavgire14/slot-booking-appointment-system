@@ -8,9 +8,9 @@ export const bookingAppointment = async (req, res, next) => {
             req.params.id,
             req.validated.startTime
         )
-        res.status(200).json({
+        res.status(201).json({
             status: "success",
-            message: "appointment successfully booked",
+            message: "Appointment successfully booked",
             data: booking
         })
     } catch (error) {
@@ -28,7 +28,7 @@ export const appointmentStatus = async (req, res, next) => {
         )
         res.status(200).json({
             status: "success",
-            message: "successfully status updated",
+            message: "Successfully status updated",
             data: userStatus
         })
 

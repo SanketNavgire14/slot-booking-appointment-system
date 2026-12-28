@@ -26,9 +26,6 @@ export const updateUser = async (userId, data) => {
             select: userView
         });
     } catch (error) {
-        if (error.code === "P2025") {
-            throw new appError("User not found", 404);
-        }
         throw error;
     }
 };
@@ -65,6 +62,9 @@ export const updateUserRole = async (id, data) => {
             data: { role },
             select: userView
         });
+
+        return updateUserRole;
+
     } catch (error) {
         throw error;
     }
