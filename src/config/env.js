@@ -1,11 +1,10 @@
 import dotenv from 'dotenv';
 dotenv.config();
 
-const jwtSecret = process.env.JWT_SECURE;
-const requiredEnv = ["DATABASE_URL"];
+const jwtSecret = process.env.JWT_SECRET;
 
-if (!process.env[requiredEnv]) {
-    throw new Error(`Missing environment variable : ${requiredEnv}`)
+if (!process.env.DATABASE_URL) {
+    throw new Error("Missing environment variable: DATABASE_URL")
 }
 
 if (!jwtSecret || jwtSecret.length < 32) {

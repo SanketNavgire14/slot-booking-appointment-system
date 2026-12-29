@@ -16,6 +16,11 @@ router.patch(
 )
 
 router.get(
+    "/me",
+    userController.getMyUser
+)
+
+router.get(
     "/",
     restrict("ADMIN"),
     userController.getAllUsers
@@ -33,10 +38,4 @@ router.patch(
     validator(updateUserRoleSchema),
     userController.updateUserRole
 )
-
-router.get(
-    "/user/getme",
-    userController.getAllSlotHistory
-)
-
 export default router

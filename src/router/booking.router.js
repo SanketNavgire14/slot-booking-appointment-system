@@ -35,7 +35,7 @@ router.patch(
 )
 
 router.get(
-    "/booking/me",
+    "/me",
     restrict("USER"),
     bookingController.allUserBooking
 )

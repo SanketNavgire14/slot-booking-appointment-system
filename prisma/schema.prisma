@@ -24,7 +24,7 @@ enum bookingStatus {
 model user {
   id       String     @id @default(uuid())
   name     String
-  email    String     @unique @map("Email")
+  email    String     @unique
   password String
   role     role       @default(USER)
   booking  bookings[]
@@ -35,7 +35,7 @@ model provider {
   id                  String     @id @default(uuid())
   userId              String     @unique
   name                String
-  specialist          String     @map("speciolist")
+  specialist          String
   slotDurationMinutes Int        @default(30)
   price               Int        @default(500)
   totalslot           Int        @default(10)

@@ -57,10 +57,10 @@ export const cancelAppointment = async (req, res, next) => {
 
 export const allUserBooking = async (req, res, next) => {
     try {
-        const myBooking = await bookingService.userAllBookingList(req.userId)
+        const myBooking = await bookingService.userAllBookingList(req.user.id)
         res.status(200).json({
             status: "success",
-            message: "All bookings fatched",
+            message: "All bookings fetched",
             data: myBooking
         })
     } catch (error) {
@@ -70,10 +70,10 @@ export const allUserBooking = async (req, res, next) => {
 
 export const allBookSlot = async (req, res, next) => {
     try {
-        const slot = await bookingService.getBookedSlotes(req.body)
+        const slot = await bookingService.getBookedSlots(req.user.id)
         res.status(200).json({
             status: "success",
-            message: "All user fatched",
+            message: "Provider bookings fetched",
             data: slot
         })
     } catch (error) {

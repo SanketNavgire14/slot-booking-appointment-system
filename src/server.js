@@ -27,7 +27,7 @@ const startServer = async () => {
 
 
     } catch (error) {
-        console.error("server startup faild:", error);
+        console.error("Server startup failed:", error);
         await prisma.$disconnect();
         process.exit(1)
     }

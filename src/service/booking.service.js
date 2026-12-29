@@ -11,7 +11,9 @@ const bookingView = {
 };
 
 export const bookAppointment = async (userId, providerId, startTime) => {
-    if (startTime <= new Date()) { throw new appError('Appointment must be in the future', 400) };
+    if (startTime <= new Date()) {
+        throw new appError('Appointment must be in the future', 400)
+    };
 
     return prisma.$transaction(async (tx) => {
 
@@ -19,25 +21,29 @@ export const bookAppointment = async (userId, providerId, startTime) => {
         await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${providerId}))`;
 
         const provider = await tx.provider.findUnique({ where: { id: providerId } });
-        if (!provider) { throw new appError('Provider is unavailable', 404) };
+        if (!provider) {
+            throw new appError('Provider is unavailable', 404)
+        };
 
         const endTime = new Date(startTime.getTime() + provider.slotDurationMinutes * 60_000);
         const activeBookings = await tx.bookings.count({
             where: { userId, status: { in: ['PENDING', 'CONFIRMED'] } }
         });
-        if (activeBookings >= 10) { throw new appError('Active booking limit reached', 400); }
+        if (activeBookings >= 10) {
+            throw new appError('Active booking limit reached', 429);
+        }
 
         const conflict = await tx.bookings.findFirst({
             where: {
                 providerId,
-                status: { not: 'CANCELLED' },
+                status: { notIn: ['CANCELLED', 'NO_SHOW'] },
                 startTime: { lt: endTime },
                 endTime: { gt: startTime }
             },
             select: { id: true }
         });
         if (conflict) {
-            throw new appError('Requested time overlaps an existing appointment', 400);
+            throw new appError('Requested time overlaps an existing appointment', 409);
         }
         return tx.bookings.create({
             data: {
@@ -60,13 +66,23 @@ export const appointmentStatus = async (providerUserId, bookingId, status) => {
             provider: { is: { userId: providerUserId } }
         }
     });
-    if (!booking) { throw new appError('Appointment not found', 404); }
+    if (!booking) {
+        throw new appError('Appointment not found', 404);
+    }
 
     let allowed = false
-    if (booking.status === 'PENDING' && status === 'CONFIRMED') { allowed = true }
-    if (booking.status === 'PENDING' && status === 'CANCELLED') { allowed = true }
-    if (booking.status === 'CONFIRMED' && (status === 'COMPLETED' || status === 'NO_SHOW')) { allowed = true }
-    if (!allowed) { throw new appError('Invalid appointment status transition', 400); }
+    if (booking.status === 'PENDING' && status === 'CONFIRMED') {
+        allowed = true
+    }
+    if (booking.status === 'PENDING' && status === 'CANCELLED') {
+        allowed = true
+    }
+    if (booking.status === 'CONFIRMED' && (status === 'COMPLETED' || status === 'NO_SHOW')) {
+        allowed = true
+    }
+    if (!allowed) {
+        throw new appError('Invalid appointment status transition', 400);
+    }
 
     const result = await prisma.bookings.updateMany({
         where: { id: bookingId, status: booking.status },
@@ -85,7 +101,9 @@ export const cancelBooking = async (userId, bookingId) => {
     const booking = await prisma.bookings.findFirst({
         where: { id: bookingId, userId }
     });
-    if (!booking) { throw new appError('Appointment not found', 404) }
+    if (!booking) { 
+        throw new appError('Appointment not found', 404)
+     }
     if (!['PENDING', 'CONFIRMED'].includes(booking.status)) {
         throw new appError('This appointment cannot be cancelled', 400);
     }
@@ -104,9 +122,9 @@ export const cancelBooking = async (userId, bookingId) => {
 };
 
 
-export const userAllBookingList = async (data) => {
-    return await prisma.bookings.findMany({
-        where: { userId: data.userId },
+export const userAllBookingList = async (userId) => {
+    return prisma.bookings.findMany({
+        where: { userId },
         select: {
             id: true,
             userId: true,
@@ -119,12 +137,14 @@ export const userAllBookingList = async (data) => {
 
 }
 
-export const getBookedSlotes = async () => {
+export const getBookedSlots = async (userId) => {
     return prisma.bookings.findMany({
-        where: { status: { in: ['PENDING'] } },
+        where: {
+            provider: { is: { userId } },
+            status: { in: ['PENDING', 'CONFIRMED'] }
+        },
         select: {
             id: true,
-            userId: true,
             startTime: true,
             endTime: true,
             status: true

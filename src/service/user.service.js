@@ -1,4 +1,3 @@
-import { email } from 'zod';
 import prisma from '../config/database.js';
 import { appError } from '../utils/appError.js';
 import bcrypt from 'bcryptjs';
@@ -14,21 +13,20 @@ export const updateUser = async (userId, data) => {
     const updateData = { ...data };
 
     if (updateData.password) {
-        const curent = await prisma.user.findUnique({ where: { id: userId } })
-        if (!(await bcrypt.compare(oldpassword, newpassword))) {
+        const current = await prisma.user.findUnique({ where: { id: userId } });
+        if (!current) {
+            throw new appError("User not found", 404);
+        }
+        if (!(await bcrypt.compare(data.password.oldpassword, current.password))) {
             throw new appError("Old password is incorrect", 401)
         }
-        updateData.password = await bcrypt.hash(data.password.newpassword, 9)
+        updateData.password = await bcrypt.hash(data.password.newpassword, 12)
     }
-    try {
-        return await prisma.user.update({
-            where: { id: userId },
-            data: updateData,
-            select: userView
-        });
-    } catch (error) {
-        throw error;
-    }
+    return prisma.user.update({
+        where: { id: userId },
+        data: updateData,
+        select: userView
+    });
 };
 
 export const getAllUser = () => {
@@ -42,48 +40,29 @@ export const getUserById = async (id) => {
         where: { id },
         select: userView
     });
-    if (!user) throw new appError("User not found", 404);
+    if (!user) {
+        throw new appError("User not found", 404);
+    }
     return user;
 };
 
-export const updateUserRole = async (id, data) => {
-    try {
-        const isAvalibale = await prisma.user.findUnique({
-            where: { id: id }
-        })
-        if (!isAvalibale) {
-            throw new appError("Invalid user or password")
-        }
-        const isTrue = await bcrypt.compare(prisma.user.password, data.password)
-        if (!isTrue) {
-            throw new appError("Invalid user or password")
-        }
-        const updateUserRole = await prisma.user.update({
-            where: { id },
-            data: { role },
-            select: userView
-        });
+export const updateUserRole = async (id, role) => {
+  const user = await prisma.user.findUnique({
+    where: { id },
+    select: { id: true, role: true },
+  });
 
-        return updateUserRole;
+  if (!user) {
+    throw new appError('User not found', 404);
+  }
 
-    } catch (error) {
-        throw error;
-    }
+  if (user.role === 'ADMIN') {
+    throw new appError("Cannot change an admin's role", 403);
+  }
+
+  return await prisma.user.update({
+    where: { id },
+    data: { role },
+    select: userView,
+  });
 };
-
-export const getUserAllSlot = async (userId) => {
-    try {
-        return await prisma.bookings.findMany({
-            where: { id: userId.userId },
-            select: {
-                id: true,
-                providerId: true,
-                startTime: true,
-                endTime: true,
-                status: true
-            }
-        })
-    } catch (error) {
-        throw error
-    }
-}

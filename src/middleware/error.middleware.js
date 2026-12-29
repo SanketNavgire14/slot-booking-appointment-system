@@ -39,8 +39,8 @@ export const errorMiddleware = (err, req, res, next) => {
         message: isServerError ? 'Something went wrong' : message,
     };
 
-    if (!isServerError && error.stack) {
-        payload.stack = error.stack;
+    if (isServerError) {
+        console.error(err);
     }
 
     return res.status(statusCode).json(payload);

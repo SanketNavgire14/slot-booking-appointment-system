@@ -5,7 +5,7 @@ export const bookAppointmentSchema = z.object({
 }).strict();
 
 export const appointmentStatus = z.object({
-    status: z.enum(["CONFIRMED", "COMPLETED", "NO_SHOW"])
+    status: z.enum(["CONFIRMED", "CANCELLED", "COMPLETED", "NO_SHOW"])
 }).strict();
 
 export const cancelAppointment = z.object({}).strict();

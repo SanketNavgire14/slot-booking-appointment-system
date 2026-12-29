@@ -22,7 +22,7 @@ export const registerUser = async (data) => {
         }
     })
     if (isExister) {
-        throw new appError("email alredy exister", 409)
+        throw new appError("Email already exists", 409)
     }
 
     const hashedPassword = await bcrypt.hash(data.password, 12)
@@ -51,11 +51,16 @@ export const loginUser = async (data) => {
             id: true,
             name: true,
             email: true,
+            password: true,
             role: true
         }
     })
+    if (!user) {
+        throw new appError("Invalid email or password", 401)
+    }
+
     const passwordVerify = await bcrypt.compare(data.password, user.password);
-    if (!user || !passwordVerify) {
+    if (!passwordVerify) {
         throw new appError("Invalid email or password", 401)
     }
 
