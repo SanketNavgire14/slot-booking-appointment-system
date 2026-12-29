@@ -1,4 +1,3 @@
-import { Query } from 'pg';
 import prisma from '../config/database.js';
 import { appError } from '../utils/appError.js';
 
