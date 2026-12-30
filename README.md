@@ -49,8 +49,8 @@ Request flow: `router -> middleware (auth, role, validation) -> controller -> se
 ### Setup
 
 ```bash
-git clone <your-repo-url>
-cd <your-repo-folder>
+git clone https://github.com/SanketNavgire14/slot-booking-appointment-system.git
+cd slot-booking-appointment-system
 npm install
 
 cp .env.example .env    
