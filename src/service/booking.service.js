@@ -17,8 +17,8 @@ export const bookAppointment = async (userId, providerId, startTime) => {
 
     return prisma.$transaction(async (tx) => {
 
-        await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${`user:${userId}`}))`;
-        await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${providerId}))`;
+        await tx.$queryRaw`SELECT pg_advisory_xact_lock(hashtext(${`user:${userId}`}))`;
+        await tx.$queryRaw`SELECT pg_advisory_xact_lock(hashtext(${providerId}))`;;
 
         const provider = await tx.provider.findUnique({ where: { id: providerId } });
         if (!provider) {
@@ -101,9 +101,9 @@ export const cancelBooking = async (userId, bookingId) => {
     const booking = await prisma.bookings.findFirst({
         where: { id: bookingId, userId }
     });
-    if (!booking) { 
+    if (!booking) {
         throw new appError('Appointment not found', 404)
-     }
+    }
     if (!['PENDING', 'CONFIRMED'].includes(booking.status)) {
         throw new appError('This appointment cannot be cancelled', 400);
     }

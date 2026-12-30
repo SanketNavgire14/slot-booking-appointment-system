@@ -46,11 +46,6 @@ Request flow: `router -> middleware (auth, role, validation) -> controller -> se
 
 ## Getting started
 
-### Prerequisites
-
-- Node.js 22.18 or newer (the Prisma client is generated as TypeScript and imported directly)
-- PostgreSQL running locally or remotely
-
 ### Setup
 
 ```bash
@@ -58,12 +53,12 @@ git clone <your-repo-url>
 cd <your-repo-folder>
 npm install
 
-cp .env.example .env     # then edit the values in .env
+cp .env.example .env    
 
 npx prisma generate
 npx prisma migrate deploy
 
-node src/server.js       # or the start/dev script from package.json
+npm run dev       
 ```
 
 The API runs on `http://localhost:8080` by default.
@@ -204,4 +199,4 @@ Anything else is rejected. Updates use `updateMany` with the expected current st
 
 ## Author
 
-<Your Name> - [GitHub](https://github.com/<your-username>)
+<Sanket Navgire> - [GitHub](https://github.com/SanketNavgire14)

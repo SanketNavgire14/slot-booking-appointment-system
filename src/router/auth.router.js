@@ -10,7 +10,8 @@ import {
     limitRegistrationAttempts
 } from "../middleware/authRateLimit.middleware.js";
 
-import Router from "express";
+import { Router } from "express";
+
 const router = Router()
 
 router.post(

@@ -8,7 +8,7 @@ import {
     cancelAppointment
 } from "../validator/booking.validator.js";
 
-import Router from "express";
+import { Router } from "express";
 
 const router = Router();
 router.use(protect);
